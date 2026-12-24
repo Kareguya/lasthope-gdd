@@ -198,7 +198,72 @@ footer p { font-family: var(--fm); font-size: 10px; letter-spacing: 0.1em; text-
 .sub-card-body ul { margin:0; padding-left:18px; }
     .sub-card-body ul li { margin-bottom:5px; }
     .sub-card-body strong { color:#e8e8e8; }
-    </style>
+    
+/* ═══ DESKTOP LAYOUT ═══ */
+.hero { min-height: 0; padding: 6.5rem 3rem 2.5rem; }
+.hero-title { font-size: clamp(64px, 8vw, 120px); line-height: 0.95; }
+.hero-title br { display: none; }
+.hero-title .ghost { display: inline; margin-left: 0.25em; }
+.hero-desc { max-width: 760px; margin-top: 1rem; }
+.hero-stats { margin-top: 1.5rem; }
+.hero-scroll { display: none; }
+
+.intro-banner { margin-bottom: 0; border-radius: 0; }
+.intro-overlay { padding: 2rem 3rem; }
+.intro-text { max-width: 1300px; }
+.intro-title { font-size: 40px; margin-bottom: 0.75rem; }
+.intro-body { columns: 2; column-gap: 3rem; }
+
+.layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 2rem; max-width: 1860px; margin: 0 auto; padding: 2rem 2.5rem 3rem; align-items: start; }
+.side { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow-y: auto; background: var(--dark); border: 1px solid var(--border); border-radius: 6px; padding: 10px; }
+.side-title { font-family: var(--fm); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); padding: 6px 10px 10px; }
+.side-item { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 4px; cursor: pointer; font-size: 13px; color: var(--dim); border-left: 2px solid transparent; transition: background 0.15s, color 0.15s; }
+.side-item:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+.side-item.active { background: rgba(200,68,26,0.12); color: var(--text); border-left-color: var(--accent); }
+.side-num { font-family: var(--fm); font-size: 10px; color: var(--muted); width: 18px; flex-shrink: 0; }
+.side-icon { width: 20px; text-align: center; flex-shrink: 0; }
+.side-label { flex: 1; line-height: 1.3; }
+.side-badge { font-family: var(--fm); font-size: 10px; color: var(--accent); }
+
+.gdd-card { display: none; margin-bottom: 0; }
+.gdd-card.open { display: block; }
+.gdd-card:hover { border-color: var(--border); }
+.gdd-card-header { cursor: default; padding: 1.25rem 2rem; }
+.gdd-card-header:hover { background: none; }
+.chevron { display: none; }
+.card-title { font-size: 22px; font-weight: 600; }
+.card-num { font-size: 12px; width: 24px; }
+.card-icon-wrap { width: 40px; height: 40px; font-size: 19px; }
+.card-img-header { height: 200px; }
+
+.sec-content { padding: 2rem; }
+.sec-content p { font-size: 15px; max-width: 1100px; }
+.sub-grid { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-top: 14px; align-items: start; }
+.sub-card { padding: 16px 18px; }
+.sub-card-title { font-size: 13px; margin-bottom: 8px; }
+.sub-card-body { font-size: 13px; line-height: 1.6; }
+.sub-card img { width: auto !important; max-width: 100%; max-height: 640px; margin: 0 auto; display: block; }
+.diff-row { gap: 14px; }
+.diff-box { padding: 16px 18px; }
+#sec-story .sec-content { column-width: 520px; column-gap: 3rem; }
+#sec-story .sec-content h3 { column-span: all; font-size: 22px !important; margin-bottom: 14px !important; }
+#sec-story .sec-content p { max-width: none; }
+
+.comments-area { padding: 1.5rem 2rem; }
+.comment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 10px; }
+.comment-list .no-comments { grid-column: 1 / -1; }
+.comment-form { max-width: 900px; }
+
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: 1fr; padding: 1rem; }
+  .side { position: static; max-height: none; display: flex; overflow-x: auto; overflow-y: hidden; }
+  .side-title { display: none; }
+  #sideNav { display: flex; gap: 4px; }
+  .side-item { white-space: nowrap; }
+  .intro-body { columns: 1; }
+  .hero { padding: 6rem 1.5rem 2rem; }
+}
+</style>
 </head>
 <body>
 
@@ -234,7 +299,7 @@ footer p { font-family: var(--fm); font-size: 10px; letter-spacing: 0.1em; text-
   </h1>
   <p class="hero-desc">Das lebende GDD — kommentiere jeden Abschnitt, teile deine Ideen, baue das Spiel gemeinsam mit.</p>
   <div class="hero-stats">
-    <div><div class="hstat-num">17</div><div class="hstat-label">Abschnitte</div></div>
+    <div><div class="hstat-num" id="secCount">18</div><div class="hstat-label">Abschnitte</div></div>
     <div><div class="hstat-num" id="totalComments">—</div><div class="hstat-label">Kommentare</div></div>
   </div>
   <div class="hero-scroll">Scroll</div>
@@ -257,9 +322,14 @@ footer p { font-family: var(--fm); font-size: 10px; letter-spacing: 0.1em; text-
 </div>
 
 <!-- SECTIONS -->
-<div class="sec-grid">
-  <div class="sec-grid-title">Game Design Document — alle Abschnitte</div>
-  <div id="sectionsContainer"></div>
+<div class="layout">
+  <aside class="side">
+    <div class="side-title">Abschnitte</div>
+    <div id="sideNav"></div>
+  </aside>
+  <main class="main">
+    <div id="sectionsContainer"></div>
+  </main>
 </div>
 
 <footer><p>Last Hope · Game Design Document · Version 0.2 · Work in Progress · Alle Rechte vorbehalten</p></footer>
@@ -1048,11 +1118,33 @@ sections.forEach(sec => {
   container.appendChild(el);
 });
 
-function toggleSection(id) {
+function showSection(id, push) {
   const el = document.getElementById('sec-' + id);
-  el.classList.toggle('open');
-  if (el.classList.contains('open')) loadComments(id);
+  if (!el) return;
+  document.querySelectorAll('.gdd-card.open').forEach(c => c.classList.remove('open'));
+  el.classList.add('open');
+  document.querySelectorAll('.side-item').forEach(s => s.classList.toggle('active', s.dataset.id === id));
+  loadComments(id);
+  if (push !== false) { try { history.replaceState(null, '', '#' + id); } catch(e) {} }
+  const lay = document.querySelector('.layout');
+  const top = lay.getBoundingClientRect().top + window.scrollY - 70;
+  if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'smooth' });
 }
+function toggleSection(id) { showSection(id); }
+
+// Sidebar aufbauen
+const sideNav = document.getElementById('sideNav');
+sections.forEach(sec => {
+  const item = document.createElement('div');
+  item.className = 'side-item';
+  item.dataset.id = sec.id;
+  item.innerHTML = `<span class="side-num">${sec.num}</span><span class="side-icon">${sec.icon}</span><span class="side-label">${sec.title}</span><span class="side-badge" id="side-count-${sec.id}"></span>`;
+  item.onclick = () => showSection(sec.id);
+  sideNav.appendChild(item);
+});
+document.getElementById('secCount').textContent = sections.length;
+const startId = location.hash.slice(1);
+showSection(sections.some(s => s.id === startId) ? startId : sections[0].id, false);
 
 function openModal() { document.getElementById('loginModal').classList.add('open'); setTimeout(()=>document.getElementById('nameInput').focus(),100); }
 function closeModal() { document.getElementById('loginModal').classList.remove('open'); }
@@ -1171,6 +1263,8 @@ function updateCount(sectionId, count) {
   if (!el) return;
   el.textContent = count === 1 ? '1 Kommentar' : count + ' Kommentare';
   el.classList.toggle('has', count > 0);
+  const badge = document.getElementById('side-count-' + sectionId);
+  if (badge) badge.textContent = count > 0 ? count : '';
 }
 </script>
 </body>
